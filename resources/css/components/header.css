@@ -70,6 +70,8 @@
   }
 
   .nav-link {
+    /* A parent with no page of its own is a <button> (menu.twig): same hand. */
+    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 0.25rem;
@@ -108,7 +110,10 @@
     z-index: 100;
   }
 
-  .nav-item:hover > .nav-dropdown {
+  /* Open on focus too, so a keyboard reaches the items: a parent with no page
+     of its own is a button (menu.twig), and focus inside keeps it open. */
+  .nav-item:hover > .nav-dropdown,
+  .nav-item:focus-within > .nav-dropdown {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

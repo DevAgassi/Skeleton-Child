@@ -18,17 +18,30 @@
 		{% if item.children|length > 0 %}
 			<li class="border-b border-base-300">
 				<div class="flex items-center">
-					<a href="{{ item.link }}" class="flex-1 font-semibold py-3.5 px-2 text-base">
-						{{ item.title }}
-					</a>
-					<button type="button"
-					        class="mobile-toggle flex items-center justify-center w-10 h-10 text-text-secondary hover:text-base-content transition-colors"
-					        aria-expanded="false"
-					        aria-label="{{ __('Toggle submenu', 'skeleton') }}">
-						<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" class="transition-transform duration-200">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-						</svg>
-					</button>
+					{# A parent with no page of its own ("#" in the menu) only opens
+					   its list: the whole row is the toggle, not a link to nowhere. #}
+					{% if item.link in ['#', ''] %}
+						<button type="button"
+						        class="mobile-toggle flex flex-1 items-center justify-between font-semibold py-3.5 px-2 text-base text-left"
+						        aria-expanded="false">
+							{{ item.title }}
+							<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" class="mx-3 text-text-secondary transition-transform duration-200">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+							</svg>
+						</button>
+					{% else %}
+						<a href="{{ item.link }}" class="flex-1 font-semibold py-3.5 px-2 text-base">
+							{{ item.title }}
+						</a>
+						<button type="button"
+						        class="mobile-toggle flex items-center justify-center w-10 h-10 text-text-secondary hover:text-base-content transition-colors"
+						        aria-expanded="false"
+						        aria-label="{{ __('Toggle submenu', 'skeleton') }}">
+							<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" class="transition-transform duration-200">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+							</svg>
+						</button>
+					{% endif %}
 				</div>
 				<ul class="hidden pb-2 pl-2">
 					{% for child in item.children %}
@@ -83,13 +96,20 @@
 	   ════════════════════════════════════════════════════════════════════════ #}
 	{% for item in items %}
 		{% if item.children|length > 0 %}
+			{% set label %}
+				{{ item.title }}
+				<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" class="opacity-40">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+				</svg>
+			{% endset %}
 			<li class="nav-item">
-				<a href="{{ item.link }}" class="nav-link">
-					{{ item.title }}
-					<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" class="opacity-40">
-						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-					</svg>
-				</a>
+				{# A parent with no page of its own ("#" in the menu) only opens its
+				   list: a button, not a link to nowhere that a crawler follows. #}
+				{% if item.link in ['#', ''] %}
+					<button type="button" class="nav-link">{{ label }}</button>
+				{% else %}
+					<a href="{{ item.link }}" class="nav-link">{{ label }}</a>
+				{% endif %}
 
 				<ul class="nav-dropdown">
 					{% for child in item.children %}
