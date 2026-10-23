@@ -5,7 +5,7 @@
 
   Params (pass with `only`):
     id        (int, required) — attachment ID, same one passed to image.twig
-    alt       (string)        — label; falls back to the attachment title
+    alt       (string)        — label; falls back to the attachment's alt, empty when it has none
     sandbox   (bool)          — render the lightbox trigger button
     copyright (bool)          — render the copyright badge
 
@@ -15,7 +15,7 @@
   Styles: resources/css/components/image-overlays.css
 #}
 {% set image     = get_image(id) %}
-{% set img_label = (alt is defined and alt) ? alt : image.title %}
+{% set img_label = alt is defined ? alt : image.alt %}
 
 {% if image.id %}
 	{% if sandbox is defined and sandbox %}

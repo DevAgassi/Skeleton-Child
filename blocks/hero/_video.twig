@@ -11,8 +11,16 @@
 	>
 		<source src="{{ block.video.url }}" type="{{ block.video.mime_type }}">
 	</video>
-{% elseif block.poster %}
-	<img class="hero__media" src="{{ block.poster.url }}" alt="{{ block.poster.alt }}" loading="eager" fetchpriority="high">
+{% elseif block.poster.ID %}
+	{% include 'ui/components/image.twig' with {
+		'id': block.poster.ID,
+		'picture_classes': 'contents',
+		'classes': 'hero__media',
+		'sizes': '100vw',
+		'disableLoading': true,
+		'fetchpriority': 'high',
+		'alt': block.poster.alt|default('')
+	} only %}
 {% endif %}
 
 <div class="hero__overlay" style="{{ hero_style }}"></div>

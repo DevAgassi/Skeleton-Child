@@ -1,12 +1,14 @@
-{% if block.image %}
+{% if block.image.ID %}
 	{# Hero is above the fold — load eagerly with high priority (LCP) #}
-	<img
-		class="hero__media"
-		src="{{ block.image.url }}"
-		alt="{{ block.image.alt }}"
-		loading="eager"
-		fetchpriority="high"
-	>
+	{% include 'ui/components/image.twig' with {
+		'id': block.image.ID,
+		'picture_classes': 'contents',
+		'classes': 'hero__media',
+		'sizes': '100vw',
+		'disableLoading': true,
+		'fetchpriority': 'high',
+		'alt': block.image.alt|default('')
+	} only %}
 {% endif %}
 
 <div class="hero__overlay" style="{{ hero_style }}"></div>
