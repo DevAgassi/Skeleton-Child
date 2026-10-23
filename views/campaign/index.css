@@ -1,0 +1,21 @@
+/* Campaign — the logo bar. Nothing else on the page is this template's. */
+
+/* The bar of the site header (same height, same fill), but part of the page:
+   the page has no menu to keep in reach, so it is in the flow rather than
+   fixed, and takes the room the site header's spacer would. */
+.campaign-header {
+  background: var(--color-base-100);
+  border-bottom: 1px solid var(--color-border);
+
+  .campaign-header-inner {
+    display: flex;
+    align-items: center;
+    min-height: var(--nav-h);
+  }
+
+  /* The site header's logo size; here it is an image and not a link. */
+  .custom-logo {
+    height: 2.25rem;
+    width: auto;
+  }
+}

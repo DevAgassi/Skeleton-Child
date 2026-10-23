@@ -2,12 +2,16 @@
 
 {% block content %}
 
+	{# One constrained layout, as a page's content: each part takes the one
+	   column (wp-blocks.css), a full-bleed part is .alignfull. #}
+	<div class="post-page is-layout-constrained">
+
 	{# ── Post Hero ── #}
-	<section class="post-hero relative flex flex-col overflow-hidden">
+	<section class="post-hero alignfull is-layout-constrained relative flex flex-col overflow-hidden">
 
 		{# Background image #}
 		{% if post.thumbnail %}
-			<div class="absolute inset-0" aria-hidden="true">
+			<div class="alignfull absolute inset-0" aria-hidden="true">
 				{% include 'ui/components/image.twig' with {
 					'id':              post.thumbnail.ID,
 					'picture_classes': 'contents',
@@ -21,11 +25,11 @@
 		{% endif %}
 
 		{# Gradient overlay #}
-		<div class="post-hero__overlay absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+		<div class="post-hero__overlay alignfull absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
 		{# Content — pushed to bottom via mt-auto, left on mobile / center on desktop #}
-		<div class="post-hero__content relative z-10 w-full px-(--container-px)">
-			<div class="container-content flex flex-col items-start md:items-center gap-fluid-md text-left md:text-center">
+		<div class="post-hero__content relative z-10 w-full">
+			<div class="flex flex-col items-start md:items-center gap-fluid-md text-left md:text-center">
 
 				<span class="badge badge-primary">{{ __('News', 'skeleton') }}</span>
 
@@ -41,7 +45,7 @@
 	</section>
 
 	{# ── Article body ── #}
-	<article class="is-layout-constrained flow py-fluid-xl">
+	<article class="alignfull is-layout-constrained flow py-fluid-xl">
 		{{ post.content|raw }}
 	</article>
 
@@ -55,5 +59,7 @@
 
 	{# ── Comments ── #}
 	{% include 'views/single/_comments.twig' %}
+
+	</div>
 
 {% endblock %}

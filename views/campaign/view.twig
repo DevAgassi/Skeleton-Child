@@ -1,0 +1,27 @@
+{#
+  Campaign — the page template behind a QR-code or campaign page: the logo, the
+  page's blocks, no menu and no footer. See index.php.
+
+  The shell (views/base.twig) offers each part as a block, so the template
+  replaces them instead of hiding what the shell drew: the header becomes the
+  logo alone, and the footer and the zones around it are empty.
+#}
+{% extends 'views/base.twig' %}
+
+{% block header %}
+	<header class="campaign-header">
+		<div class="container campaign-header-inner">
+			{{ logo|raw }}
+		</div>
+	</header>
+{% endblock %}
+
+{% block after_header %}{% endblock %}
+{% block pre_footer %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+	<div class="wp-block-post-content is-layout-constrained">
+		{{ post.content }}
+	</div>
+{% endblock %}

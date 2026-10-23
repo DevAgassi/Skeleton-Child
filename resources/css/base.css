@@ -57,22 +57,9 @@ body {
 
 /* =============================================================================
    WP BLOCK LAYOUT
-   Adds horizontal padding to constrained Group containers so core blocks
-   have the same gutters as our Tailwind .container/.container-content.
-   Full-width blocks use negative margins to escape the padding.
+   The full-bleed escape for alignfull blocks. The column every other child
+   of a constrained layout takes is wp-blocks.css's.
    ============================================================================= */
-
-/* Gutters for core blocks — ACF blocks excluded (they manage own padding via .container) */
-.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull):not([class*="wp-block-acf-"])) {
-  padding-inline: var(--container-px);
-}
-
-/* ACF blocks default to wide-size; overrides WP-generated content-size constraint.
-   Float-aligned blocks (alignleft/alignright) are excluded — they use WP's float layout. */
-.is-layout-constrained > [class*="wp-block-acf-"]:not(.alignfull):not(.alignleft):not(.alignright) {
-  max-inline-size: var(--wp--style--global--wide-size);
-  margin-inline: auto;
-}
 
 /* Full-bleed blocks (alignfull root, e.g. hero): the root escapes the layout
    for background media, .block-content inside re-creates container behavior. */
