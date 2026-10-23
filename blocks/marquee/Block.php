@@ -46,7 +46,7 @@ class Block extends AcfBlock
         if (is_array($image) && !empty($image['url'])) {
             return [
                 'src'  => $image['url'],
-                'alt'  => $image['alt'] ?: ($image['title'] ?? ''),
+                'alt'  => (string) ($image['alt'] ?? ''),
                 'link' => $link,
             ];
         }

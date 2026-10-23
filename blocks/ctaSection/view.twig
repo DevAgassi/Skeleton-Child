@@ -1,11 +1,12 @@
 <section {{ wrapper_attrs|raw }}>
-	{% if block.image %}
-		<img
-			class="cta-section__bg"
-			src="{{ block.image.url }}"
-			alt="{{ block.image.alt }}"
-			loading="lazy"
-		>
+	{% if block.image.ID %}
+		{% include 'ui/components/image.twig' with {
+			'id': block.image.ID,
+			'picture_classes': 'contents',
+			'classes': 'cta-section__bg',
+			'sizes': '100vw',
+			'alt': block.image.alt|default('')
+		} only %}
 	{% endif %}
 
 	<div class="cta-section__overlay"></div>
