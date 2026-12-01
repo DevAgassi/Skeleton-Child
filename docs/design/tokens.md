@@ -65,20 +65,25 @@ margin-block: clamp( … );   /* mobile → desktop gap between sections */
 
 ## Layout
 
+**One column: WordPress' constrained layout.** Every page's content and every
+template's page is an `.is-layout-constrained` wrapper; each child takes the
+content size (`theme.json` `contentSize`) less a gutter each side, `.alignwide`
+the wide size (`wideSize`), `.alignfull` the full width
+(`resources/css/wp-blocks.css`). Core blocks, theme blocks and a template's own
+parts line up on one edge.
+
+**A block is the column.** Its `view.twig` carries no width wrapper — no
+`.container`, no `max-w-* mx-auto px-*`, no horizontal padding on the root. A
+background that spans the page is `protected bool $fullBleed = true;` on the
+block class, with `{{ block.content_align }}` on the content wrapper. Engine
+side: `../../Skeleton/docs/guides/styling.md#one-column-wordpress-own`.
+
 | Token / utility | Value | Use |
 |---|---|---|
-| `container-content` | | standard section width |
-| `container` | | wide sections |
 | `--container-px` | | page gutter |
+| `container-content` / `container` | | the engine's chrome outside the column only |
 | `--header-gutter` / `--footer-gutter` | | chrome only |
 | `--nav-h` | | header height |
-
-An ACF block gets no gutter automatically. Each one sets its own width:
-
-```css
-width: min(calc(100% - 2 * var(--container-px)), var(--wp--style--global--content-size));
-margin-inline: auto;
-```
 
 ## Shape and depth
 

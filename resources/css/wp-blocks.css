@@ -64,3 +64,22 @@
     align-self: start;
   }
 }
+
+/* ─── The constrained layout — the one column ────────────────────────────────
+   WordPress' own container: a page's content, a full group's inside, and
+   every template's page (views/*: the wrapper is .is-layout-constrained, its
+   parts are children, a full-bleed part is .alignfull). Each child takes the
+   column this theme's blocks take — the content size less a gutter each
+   side, content from its edge — so core blocks, theme blocks and a
+   template's own parts line up on one edge. Wide is the same at the wide
+   size; full stays the layout's own.
+
+   The same weight as WordPress' rule it replaces, and later than it: a block
+   or a part that sizes itself still wins. */
+.is-layout-constrained > :where(:not(.alignleft, .alignright, .alignwide, .alignfull)) {
+  max-width: min(calc(100% - 2 * var(--container-px)), var(--wp--style--global--content-size));
+}
+
+.is-layout-constrained > .alignwide {
+  max-width: min(calc(100% - 2 * var(--container-px)), var(--wp--style--global--wide-size));
+}
