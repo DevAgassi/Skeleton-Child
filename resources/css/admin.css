@@ -2,9 +2,56 @@
  * Editor composition — the project's own bundle.
  *
  * Points at this root's app.css, so block previews in the editor are styled
- * exactly as the front end. The engine's editor-only fixes (vendor/editor.css)
- * are registered separately, straight from the parent theme — see
- * WordpressServiceProvider::register_engine_editor_style() in Skeleton.
+ * exactly as the front end. The rules below are the editor's own (the engine
+ * ships no editor stylesheet since 0.0.27; they are its former editor.css,
+ * unchanged): canvas chrome, core lists and quotes, and the post body's type.
  */
 
 @import "./app.css";
+
+.editor-visual-editor__post-title-wrapper {
+  margin-bottom: 32px;
+  padding: 0 20px;
+}
+
+.block-editor-block-list__layout {
+  padding: 0 20px;
+
+  :where(.wp-block-quote) {
+    border-color: white;
+    border-width: 0 0 0 2px;
+    border-style: solid;
+  }
+  /* Restore list styles reset by Tailwind preflight */
+  :where(ul) {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+  }
+
+  :where(ol) {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+  }
+
+  /* Single post content typography — mirrors .post-content in single/index.css */
+  font-size: 1rem;
+  line-height: 1.25rem;
+  color: var(--color-neutral-content);
+
+  @media (min-width: 48rem) {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+
+    @media (min-width: 48rem) {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+    }
+  }
+
+
+}

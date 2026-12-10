@@ -19,7 +19,8 @@
  * admin.css's editor.css import, plus the Docs/Debug admin pages) used to
  * pull raw files from "../Skeleton" through a @skeleton alias. They're gone
  * too now — the engine enqueues those directly (plain wp_enqueue_script/
- * wp_enqueue_style/add_editor_style, no bundling, they never needed one), so
+ * wp_enqueue_style, no bundling, they never needed one), and the editor.css
+ * rules moved into this theme's admin.css (engine 0.0.27), so
  * a "../Skeleton" checkout is no longer required for this build at all — only
  * for WordPress itself to find the parent theme at runtime, same as any
  * parent/child theme pair.
