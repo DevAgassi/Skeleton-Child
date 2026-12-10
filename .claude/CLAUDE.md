@@ -17,6 +17,9 @@ This theme is a project built on the Skeleton engine (the parent theme,
   `../Skeleton/docs/`.
 - **Before writing CSS or starting a block, page or section** — the
   `design-tokens` skill.
+- **Before a new block, post type or taxonomy, template or view** — the
+  `new-block`, `new-cpt` or `new-template` skill. Each points to the engine's
+  recipe in `../Skeleton/.claude/commands/` and adds this theme's rules.
 
 ## Project-specific
 
