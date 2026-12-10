@@ -1,6 +1,6 @@
 /* =============================================================================
    BLOCK SPACING
-   Each content block has py-8 (32px). Adjacent blocks = 64px total gap.
+   Section blocks get their vertical padding from .section (components/section.css).
    Hero has no bottom padding, so the next block compensates with pt-16 (64px).
    ============================================================================= */
 

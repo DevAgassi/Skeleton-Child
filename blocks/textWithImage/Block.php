@@ -10,7 +10,7 @@ class Block extends AcfBlock
 
     protected function defaultWrapperClasses(): array
     {
-        return ['class' => 'twi-block py-8'];
+        return ['class' => 'twi-block section'];
     }
 
     protected function setup(): void

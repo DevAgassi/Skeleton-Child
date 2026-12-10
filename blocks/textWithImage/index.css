@@ -1,5 +1,8 @@
 
 .twi-block {
+    /* A compact block: less than the section rhythm. */
+    padding-block: var(--spacing-fluid-md);
+
     .twi-img-wrap {
         position: relative;
         overflow: hidden;

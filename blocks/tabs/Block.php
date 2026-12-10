@@ -12,7 +12,7 @@ class Block extends AcfBlock
 
     protected function defaultWrapperClasses(): array
     {
-        return ['class' => 'tabs-block py-8 md:py-12'];
+        return ['class' => 'tabs-block section'];
     }
 
     protected function setup(): void

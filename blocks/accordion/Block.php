@@ -10,7 +10,7 @@ class Block extends AcfBlock
 
     protected function defaultWrapperClasses(): array
     {
-        return ['class' => 'accordion-block py-8'];
+        return ['class' => 'accordion-block section'];
     }
 
     protected function setup(): void

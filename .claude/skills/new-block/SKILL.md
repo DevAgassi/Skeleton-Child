@@ -18,11 +18,10 @@ description: Read before creating a new block (ACF or native) in this theme, or 
 
 - **Everything lives in this theme:** `blocks/{blockName}/`, this theme's
   `acf-json/`, this theme's build (`npm run build`, or restart `npm run dev`).
-- **Vertical spacing between sections is not settled yet.** The blocks this theme
-  ships still put `py-8 md:py-12` on their root, which breaks the engine's
-  fluid-only spacing rule. A project settles it once (for example a `section` class
-  over a fluid `--section-space` token), moves the existing blocks to it and writes
-  the convention here. Until then, ask.
+- **Spacing:** the root carries the `section` class from `defaultWrapperClasses()`
+  (`padding-block: var(--section-space)`, a fluid token); a block that needs other
+  spacing overrides `padding-block` in its own `index.css` with a fluid token.
+  Never `py-*` / `md:py-*` on the root. `docs/design/tokens.md` "Section rhythm".
 - **Every ACF field carries *Instructions*:** what it is for, where it is shown and
   what else reads it. They are also the field's description in the block's AI tool.
 - **Docs:** a new block that sets a token or a pattern gets its entry in
@@ -31,6 +30,6 @@ description: Read before creating a new block (ACF or native) in this theme, or 
 ## 3. Done when
 
 - [ ] The recipe's checklist is done
-- [ ] Spacing follows this theme's convention (or the user decided it)
+- [ ] `section` spacing, fluid tokens only
 - [ ] Instructions on every ACF field
 - [ ] Checked in the browser on the front end and in the editor, then the browser closed

@@ -30,6 +30,8 @@
 	--color-inverse-content: var(--wp--custom--color--on-inverse);
 	--color-scrim: var(--wp--custom--color--scrim);
 	--color-on-media: var(--wp--custom--color--on-media);
+	/* Vertical padding of every section block (components/section.css); a block overrides padding-block in its own index.css, never this token. */
+	--section-space: var(--spacing-fluid-lg);
 }
 
 /* Project-level container utilities and block spacing — moved out of the
@@ -47,6 +49,7 @@
 /* header.css and the footer rules below it style this theme's own chrome —
    the engine ships a no-JS skeleton and none of this. */
 @import "./components/flow.css";
+@import "./components/section.css";
 @import "./components/btn.css";
 @import "./components/badge.css";
 @import "./components/link.css";

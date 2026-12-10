@@ -13,7 +13,7 @@ class Block extends AcfBlock
 
     protected function defaultWrapperClasses(): array
     {
-        return ['class' => 'marquee-block py-8 md:py-12'];
+        return ['class' => 'marquee-block section'];
     }
 
     protected function setup(): void

@@ -1,4 +1,7 @@
 .accordion-block {
+  /* A compact block: less than the section rhythm. */
+  padding-block: var(--spacing-fluid-md);
+
   .acc {
     max-width: 40rem;
   }

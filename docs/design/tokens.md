@@ -57,11 +57,21 @@ Set these in `theme.json` → `settings.spacing.spacingSizes` as `clamp()`s take
 off both frames. Left unset, the engine's static defaults apply and every block
 ends up writing its own `clamp()` for gaps.
 
-Section rhythm — one value, owned by every section block on its own root:
+### Section rhythm
 
-```css
-margin-block: clamp( … );   /* mobile → desktop gap between sections */
-```
+One value, `--section-space` (in `resources/css/app.css`, default
+`var(--spacing-fluid-lg)`). The class `.section`
+(`resources/css/components/section.css`) applies it as `padding-block`, and every
+section block puts `section` in its `defaultWrapperClasses()`, e.g.
+`'class' => 'tabs-block section'`. Padding, not margin: a section with a
+background has to cover its own spacing.
+
+Set `--section-space` once from the design (mobile and desktop frames). A block
+whose spacing differs overrides `padding-block` in its own `index.css` with a
+fluid token, as the compact `accordion` and `textWithImage` blocks do
+(`var(--spacing-fluid-md)`). Never change the token to fix one block, and never
+put `py-*` or `md:py-*` utilities on a section root: breakpoint padding steps
+instead of scaling.
 
 ## Layout
 

@@ -1,0 +1,16 @@
+/*
+ * SECTION — the vertical rhythm of every section block.
+ *
+ * Every section block puts `section` in its defaultWrapperClasses(). Padding,
+ * not margin: a section with a background must cover its own spacing.
+ *
+ * A block that needs another value overrides padding-block in its own
+ * index.css with a fluid token (block stylesheets are unlayered, so they win
+ * over this layer). Never change --section-space to fix one block, and never
+ * put py-* utilities on a section root.
+ */
+@layer components {
+  .section {
+    padding-block: var(--section-space);
+  }
+}

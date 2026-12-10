@@ -14,7 +14,7 @@ class Block extends AcfBlock
     {
         $variant = $this->fields['variant'] ?? 'dark';
 
-        return ['class' => "cta-section-block cta-section--{$variant} py-8 md:py-12"];
+        return ['class' => "cta-section-block cta-section--{$variant} section"];
     }
 
     protected function setup(): void
