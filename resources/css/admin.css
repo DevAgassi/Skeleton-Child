@@ -33,7 +33,7 @@
     padding-left: 1.5rem;
   }
 
-  /* Single post content typography — mirrors .post-content in single/index.css */
+  /* Single post content typography — mirrors .post-body in single/index.css */
   font-size: 1rem;
   line-height: 1.25rem;
   color: var(--color-neutral-content);

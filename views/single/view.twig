@@ -41,9 +41,7 @@
 	</section>
 
 	{# ── Article body ── #}
-	<article class="is-layout-constrained flow py-fluid-xl">
-		{{ post.content|raw }}
-	</article>
+	{% include 'ui/components/post-content.twig' with { post: post, tag: 'article', classes: 'post-body flow py-fluid-xl' } only %}
 
 	{# ── Social share ── #}
 	{% if share_sidebar %}

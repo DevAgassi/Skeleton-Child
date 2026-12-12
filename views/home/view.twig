@@ -2,7 +2,7 @@
 
 {% block content %}
 	{% if post %}
-		<div class="wp-block-post-content is-layout-constrained">{{ post.content }}</div>
+		{% include 'ui/components/post-content.twig' with { post: post } only %}
 	{% endif %}
 
 	{% if posts %}
