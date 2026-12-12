@@ -24,6 +24,11 @@ description: Read before creating a new block (ACF or native) in this theme, or 
   Never `py-*` / `md:py-*` on the root. `docs/design/tokens.md` "Section rhythm".
 - **Every ACF field carries *Instructions*:** what it is for, where it is shown and
   what else reads it. They are also the field's description in the block's AI tool.
+- **Front-end script:** anything in `index.js` beyond `import './index.css'` is an
+  Interactivity API store (the engine's `use-interactivity` recipe and its guide's
+  "State, actions and effects"), element-level code included: a `data-wp-run`
+  callback with a hook, never a `DOMContentLoaded` listener. Motion is CSS on a
+  state class, immediate under `prefers-reduced-motion`.
 - **Docs:** a new block that sets a token or a pattern gets its entry in
   `docs/design/tokens.md` (see `docs/README.md` for which layer a fact belongs to).
 
@@ -32,4 +37,5 @@ description: Read before creating a new block (ACF or native) in this theme, or 
 - [ ] The recipe's checklist is done
 - [ ] `section` spacing, fluid tokens only
 - [ ] Instructions on every ACF field
+- [ ] Script is a store; interaction checked for layout shift, reduced motion and keyboard
 - [ ] Checked in the browser on the front end and in the editor, then the browser closed
