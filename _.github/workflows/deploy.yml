@@ -35,6 +35,11 @@ name: Build and deploy
 # Secrets this workflow reads:
 #   SKELETON_ENGINE_SSH_KEY  read-only deploy key of the engine repository
 #   DEPLOY_SSH_KEY           private key Actions uses to reach the server
+#   DEPLOY_KNOWN_HOSTS       the server's host key line(s) in known_hosts format.
+#                            Take it once from a network you trust
+#                            (`ssh-keyscan -H <host>`) and compare the
+#                            fingerprint with the host's control panel. Scanning
+#                            on every run would trust whoever answers that run.
 #   DEPLOY_HOST              the server's host name
 #   DEPLOY_USER              the SSH user
 #   DEPLOY_STAGING_PATH      the child theme's folder for the `stage` branch
@@ -140,12 +145,18 @@ jobs:
             SERVER_PATH="${{ secrets.DEPLOY_STAGING_PATH }}"
           fi
 
-          # Add server to known hosts
-          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+          # Trust only the host key stored in the secret; a host that answers
+          # with another key fails the connection test below.
+          if [ -z "${{ secrets.DEPLOY_KNOWN_HOSTS }}" ]; then
+            echo "❌ DEPLOY_KNOWN_HOSTS is not set — add the server's host key"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
 
           # Test SSH connection
           echo "🔍 Testing SSH connection..."
-          if ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no "$SERVER_USER@$SERVER_HOST" \
+          if ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=yes "$SERVER_USER@$SERVER_HOST" \
             "echo 'SSH connection successful'"; then
             echo "✅ SSH connection test passed"
           else
@@ -158,10 +169,12 @@ jobs:
           # steps.target.outputs.env — that "staging"/"main" value is only an
           # internal label for picking which path secret to use, and does not
           # match the real branch name "stage".
-          # safe.directory uses '*', not $SERVER_PATH: some hosts' home dir is
-          # a symlink (Cloudways: /home/master -> /home/<numeric>.cloudwaysapps.com/...),
-          # and git's ownership check compares against the resolved realpath
-          # — the symlinked $SERVER_PATH value never matches it.
+          # safe.directory gets the resolved path of $SERVER_PATH (pwd -P on
+          # the server), not $SERVER_PATH itself: some hosts' home dir is a
+          # symlink (Cloudways: /home/master -> /home/<numeric>.cloudwaysapps.com/...),
+          # and git's ownership check compares against the resolved realpath.
+          # Not '*': that would make git trust every repository of every user
+          # on a shared host. Added once, not on every deploy.
           # checkout uses -f: the directory may still hold pre-existing
           # untracked files (e.g. from before this dir became a git clone),
           # which a plain checkout refuses to overwrite. Safe here since
@@ -169,9 +182,11 @@ jobs:
           # not tracked at $BRANCH anyway.
           BRANCH="${{ github.ref_name }}"
           echo "📥 Updating server to latest..."
-          ssh -o StrictHostKeyChecking=no "$SERVER_USER@$SERVER_HOST" \
-            "git config --global --add safe.directory '*' && \
-            cd $SERVER_PATH && \
+          ssh -o StrictHostKeyChecking=yes "$SERVER_USER@$SERVER_HOST" \
+            "REAL_PATH=\$(cd $SERVER_PATH && pwd -P) && \
+            { git config --global --get-all safe.directory | grep -qxF \"\$REAL_PATH\" || \
+              git config --global --add safe.directory \"\$REAL_PATH\"; } && \
+            cd \"\$REAL_PATH\" && \
             git fetch origin && \
             git checkout -f $BRANCH && \
             git reset --hard origin/$BRANCH && \
@@ -181,10 +196,10 @@ jobs:
           # Upload dist/ and vendor/ built in CI — no npm/composer needed on server
           echo "📤 Uploading dist/ and vendor/..."
           if rsync -az --delete --omit-dir-times --no-perms \
-            -e "ssh -o StrictHostKeyChecking=no" \
+            -e "ssh -o StrictHostKeyChecking=yes" \
             Skeleton-Child/dist/ "$SERVER_USER@$SERVER_HOST:$SERVER_PATH/dist/" && \
           rsync -az --delete --omit-dir-times --no-perms \
-            -e "ssh -o StrictHostKeyChecking=no" \
+            -e "ssh -o StrictHostKeyChecking=yes" \
             Skeleton-Child/vendor/ "$SERVER_USER@$SERVER_HOST:$SERVER_PATH/vendor/"; then
             echo "✅ Child upload completed successfully"
           else
@@ -194,7 +209,7 @@ jobs:
 
           # Remove build-time files that are not needed on the server
           echo "🧹 Cleaning up build-time files..."
-          ssh -o StrictHostKeyChecking=no "$SERVER_USER@$SERVER_HOST" \
+          ssh -o StrictHostKeyChecking=yes "$SERVER_USER@$SERVER_HOST" \
             "cd $SERVER_PATH && \
             rm -f vite.config.ts package.json package-lock.json composer.json composer.lock \
                   .env-example .prettierrc && \
@@ -218,14 +233,14 @@ jobs:
           # ones (their times always differ from a fresh checkout), so only
           # what really changed is rewritten and recompiled.
           echo "📤 Uploading Skeleton engine (${{ steps.engine.outputs.ref }})..."
-          ssh -o StrictHostKeyChecking=no "$SERVER_USER@$SERVER_HOST" \
+          ssh -o StrictHostKeyChecking=yes "$SERVER_USER@$SERVER_HOST" \
             "mkdir -p $PARENT_PATH"
           if rsync -az --no-times --checksum --delete --omit-dir-times --no-perms \
             --exclude='.git/' --exclude='.github/' --exclude='.claude/' \
             --exclude='composer.json' --exclude='composer.lock' \
             --exclude='.env-example' --exclude='cache/twig/' \
             --exclude='/tests/' --exclude='/phpunit.*.xml.dist' \
-            -e "ssh -o StrictHostKeyChecking=no" \
+            -e "ssh -o StrictHostKeyChecking=yes" \
             Skeleton/ "$SERVER_USER@$SERVER_HOST:$PARENT_PATH/"; then
             echo "✅ Engine upload completed successfully"
           else

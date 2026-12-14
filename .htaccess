@@ -1,0 +1,17 @@
+# Nothing whose name starts with a dot is served from this theme: .env
+# (secrets), .git/ (the whole history on a git-based deploy), .deploy-version
+# and the like. PHP reads them from disk; no browser ever needs them.
+# Apache only: nginx ignores this file and needs its own rule — see the
+# engine's docs/guides/installation.md, "Web server rules".
+
+# Dotfiles anywhere in the theme.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Anything inside a dot-folder (.git/HEAD, .git/config, …).
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/\."
+</IfModule>
