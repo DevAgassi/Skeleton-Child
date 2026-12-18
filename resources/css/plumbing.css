@@ -56,7 +56,7 @@
   --color-base-100:     var(--wp--preset--color--background);
   --color-base-200:     var(--wp--preset--color--surface);
   --color-base-300:     var(--wp--custom--color--border);
-  --color-base-content: var(--wp--preset--color--text);
+  --color-base-content: var(--wp--preset--color--foreground);
 
   /* ── Brand ─────────────────────────────────────────────────────────────── */
   --color-primary:           var(--wp--preset--color--primary);
