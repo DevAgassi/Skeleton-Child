@@ -205,9 +205,6 @@ export default defineConfig(() => ({
 		port,
 		strictPort: true,
 		ws: { host: "localhost" },
-		// No `cors` or `origin` on purpose: laravel-vite-plugin then allows only
-		// localhost, *.test and APP_URL. A fixed `origin` becomes the sole allowed
-		// one, and the site's own pages can no longer load the dev modules.
 		fs: {
 			allow: [root],
 		},
