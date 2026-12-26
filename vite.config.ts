@@ -25,6 +25,7 @@
  * for WordPress itself to find the parent theme at runtime, same as any
  * parent/child theme pair.
  */
+/// <reference types="node" />
 import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import laravel from "laravel-vite-plugin";
@@ -34,11 +35,9 @@ import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 
 const root = import.meta.dirname;
-const port = 3001;
 
-// Where @app points; its modules get a chunk of their own (manualChunks).
+// Where @app points; its modules get a chunk of their own (codeSplitting).
 const appShared = path.resolve(root, "resources/scripts/shared");
-const appSharedId = appShared.split(path.sep).join("/");
 
 // @shared/@use — moved-in engine helpers, plain local files.
 const skeletonShared = path.resolve(root, "resources/scripts/skeleton-shared");
@@ -108,32 +107,6 @@ function flagCssOnlyEntries(): Plugin {
 	};
 }
 
-/** Injects import.meta.hot.accept into source scripts so the dev server
- *  reloads them (stylesheets are already self-accepting, see the original
- *  engine factory's longer note on why this only touches scripts). */
-function autoHmr(): Plugin {
-	const SCRIPT_RE = /\.[cm]?[jt]sx?$/;
-	return {
-		name: "skeleton-child-auto-hmr",
-		apply: "serve",
-		transform(code: string, id: string) {
-			const file = id.split("?")[0];
-			if (
-				SCRIPT_RE.test(file) &&
-				(id.includes("blocks/") || id.includes("views/") || id.includes("resources/"))
-			) {
-				if (!code.includes("import.meta.hot.accept")) {
-					return {
-						code: `${code}\n\nif (import.meta.hot) { import.meta.hot.accept(() => { console.log('HMR updated: ${id}'); }); }`,
-						map: null,
-					};
-				}
-			}
-			return null;
-		},
-	};
-}
-
 /** Re-adds the unfiltered directory watch the refresh globs above narrow to
  *  twig/php only — an edit to a block's index.css needs to reach the dev
  *  server too. Must run after laravel-vite-plugin's own refresh plugin. */
@@ -149,7 +122,7 @@ function watchRoots(dirs: string[]): Plugin {
 	};
 }
 
-export default defineConfig(() => ({
+export default defineConfig({
 	base: "./",
 	resolve: {
 		alias: {
@@ -159,7 +132,6 @@ export default defineConfig(() => ({
 		},
 	},
 	plugins: [
-		autoHmr(),
 		tailwindcss(),
 		flagCssOnlyEntries(),
 		laravel({
@@ -172,41 +144,26 @@ export default defineConfig(() => ({
 		// refresh option causes. See watchRoots().
 		watchRoots(REFRESH_DIRS.map((dir) => path.resolve(root, dir))),
 	],
-	css: {
-		lightningcss: {
-			targets: {
-				chrome: 90 << 16,
-				firefox: 103 << 16,
-				safari: (15 << 16) | (4 << 8),
-				edge: 90 << 16,
-			},
-		},
-	},
 	build: {
-		minify: "terser",
-		terserOptions: {
-			compress: {
-				drop_debugger: true,
-			},
-		},
 		rolldownOptions: {
 			external: [/^@wordpress\/.*/],
 			output: {
-				manualChunks(id: string) {
-					if (id.includes("node_modules/swiper")) return "swiper";
-					if (id.startsWith(appSharedId)) return "app-shared";
-					if (id.includes("resources/scripts/skeleton-shared")) return "shared-core";
-					if (id.includes("resources/scripts/skeleton-hooks")) return "use-core";
+				codeSplitting: {
+					groups: [
+						{ name: "swiper", test: /node_modules[\\/]swiper/ },
+						{ name: "app-shared", test: /resources[\\/]scripts[\\/]shared[\\/]/ },
+						{ name: "shared-core", test: /resources[\\/]scripts[\\/]skeleton-shared[\\/]/ },
+						{ name: "use-core", test: /resources[\\/]scripts[\\/]skeleton-hooks[\\/]/ },
+					],
 				},
 			},
 		},
 	},
 	server: {
-		port,
-		strictPort: true,
+		port: 3001, // the next free one when taken
 		ws: { host: "localhost" },
 		fs: {
 			allow: [root],
 		},
 	},
-}));
+});
