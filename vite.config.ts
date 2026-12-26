@@ -33,7 +33,7 @@ import path from "node:path";
 import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 
-const root = __dirname;
+const root = import.meta.dirname;
 const port = 3001;
 
 // Where @app points; its modules get a chunk of their own (manualChunks).
@@ -189,7 +189,7 @@ export default defineConfig(() => ({
 				drop_debugger: true,
 			},
 		},
-		rollupOptions: {
+		rolldownOptions: {
 			external: [/^@wordpress\/.*/],
 			output: {
 				manualChunks(id: string) {
@@ -204,9 +204,10 @@ export default defineConfig(() => ({
 	server: {
 		port,
 		strictPort: true,
-		origin: `http://localhost:${port}`,
-		hmr: { host: "localhost" },
-		cors: true,
+		ws: { host: "localhost" },
+		// No `cors` or `origin` on purpose: laravel-vite-plugin then allows only
+		// localhost, *.test and APP_URL. A fixed `origin` becomes the sole allowed
+		// one, and the site's own pages can no longer load the dev modules.
 		fs: {
 			allow: [root],
 		},
